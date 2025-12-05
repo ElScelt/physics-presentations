@@ -1,0 +1,26 @@
+/**
+ * Orbital Mechanics Presentation - Styles
+ */
+@import url('../../styles/presentation.css');
+
+/* Orbital Mechanics accent color (amber/orange) */
+.title-line {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #f59e0b 20%, 
+    #fbbf24 50%, 
+    #f59e0b 80%, 
+    transparent 100%
+  );
+}
+
+.progress-dot.active {
+  background: #f59e0b;
+}
+
+.control-value,
+.parameter-symbol,
+.info-box strong {
+  color: #f59e0b;
+}
+

@@ -1,0 +1,26 @@
+/**
+ * Electromagnetism Presentation - Styles
+ */
+@import url('../../styles/presentation.css');
+
+/* Electromagnetism accent color (purple) */
+.title-line {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #8b5cf6 20%, 
+    #a78bfa 50%, 
+    #8b5cf6 80%, 
+    transparent 100%
+  );
+}
+
+.progress-dot.active {
+  background: #8b5cf6;
+}
+
+.control-value,
+.parameter-symbol,
+.info-box strong {
+  color: #8b5cf6;
+}
+

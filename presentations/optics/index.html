@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive presentation on optics including reflection, refraction, lenses, and prisms.">
+  <title>Optics | Physics Presentations</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="presentation">
+    <!-- Navigation -->
+    <nav class="presentation-nav">
+      <div class="nav-left">
+        <a href="../../index.html" class="nav-home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <span class="nav-title">Optics</span>
+      </div>
+      
+      <div class="nav-center">
+        <div class="progress-indicator">
+          <div class="progress-dots" id="progress-dots"></div>
+          <span class="progress-text"><span id="current-slide">1</span> / <span id="total-slides">8</span></span>
+        </div>
+      </div>
+      
+      <div class="nav-right">
+        <button class="nav-btn" id="btn-prev" title="Previous slide" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <button class="nav-btn" id="btn-next" title="Next slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Slides Container -->
+    <div class="slides-container">
+      
+      <!-- Slide 1: Title -->
+      <section class="slide active" data-slide="0">
+        <div class="slide-inner title-slide">
+          <div class="title-decoration">
+            <div class="title-line"></div>
+            <div class="title-line"></div>
+            <div class="title-line"></div>
+          </div>
+          <h1 class="slide-title-main">Optics</h1>
+          <p class="slide-subtitle">The Physics of Light: Reflection, Refraction, and Beyond</p>
+          <div class="slide-meta">
+            <span>Interactive Physics Presentation</span>
+            <span class="slide-meta-divider"></span>
+            <span>Use arrow keys to navigate</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: Reflection -->
+      <section class="slide" data-slide="1">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Reflection</h2>
+            <p class="slide-description">Light bounces off surfaces with angle of incidence equal to angle of reflection.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[\theta_i = \theta_r\]
+              </div>
+              <ul class="parameter-list">
+                <li class="parameter-item"><span class="parameter-symbol">theta_i</span><span class="parameter-desc">Angle of incidence</span></li>
+                <li class="parameter-item"><span class="parameter-symbol">theta_r</span><span class="parameter-desc">Angle of reflection</span></li>
+              </ul>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-reflection" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Incident Angle <span class="control-value" id="val-incident">45</span> deg</label>
+                    <input type="range" class="control-slider" id="ctrl-incident" min="10" max="80" value="45">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Refraction -->
+      <section class="slide" data-slide="2">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Refraction (Snell's Law)</h2>
+            <p class="slide-description">Light bends when passing between media with different refractive indices.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[n_1 \sin\theta_1 = n_2 \sin\theta_2\]
+              </div>
+              <ul class="parameter-list">
+                <li class="parameter-item"><span class="parameter-symbol">n1, n2</span><span class="parameter-desc">Refractive indices</span></li>
+                <li class="parameter-item"><span class="parameter-symbol">theta</span><span class="parameter-desc">Angles from normal</span></li>
+              </ul>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-refraction" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Incident Angle <span class="control-value" id="val-refangle">30</span> deg</label>
+                    <input type="range" class="control-slider" id="ctrl-refangle" min="5" max="85" value="30">
+                  </div>
+                  <div class="control-group">
+                    <label class="control-label">Medium n2 <span class="control-value" id="val-n2">1.5</span></label>
+                    <input type="range" class="control-slider" id="ctrl-n2" min="100" max="200" value="150">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Total Internal Reflection -->
+      <section class="slide" data-slide="3">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Total Internal Reflection</h2>
+            <p class="slide-description">Beyond the critical angle, light reflects completely at an interface.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[\theta_c = \arcsin\left(\frac{n_2}{n_1}\right)\]
+              </div>
+              <div class="info-box">
+                <strong>Applications:</strong> Fiber optics, prisms in binoculars, diamond brilliance.
+              </div>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-tir" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Angle <span class="control-value" id="val-tirangle">30</span> deg</label>
+                    <input type="range" class="control-slider" id="ctrl-tirangle" min="5" max="85" value="30">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Convex Lens -->
+      <section class="slide" data-slide="4">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Convex Lens</h2>
+            <p class="slide-description">Converging lenses focus parallel rays to a focal point.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[\frac{1}{f} = \frac{1}{d_o} + \frac{1}{d_i}\]
+              </div>
+              <ul class="parameter-list">
+                <li class="parameter-item"><span class="parameter-symbol">f</span><span class="parameter-desc">Focal length</span></li>
+                <li class="parameter-item"><span class="parameter-symbol">d_o</span><span class="parameter-desc">Object distance</span></li>
+                <li class="parameter-item"><span class="parameter-symbol">d_i</span><span class="parameter-desc">Image distance</span></li>
+              </ul>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-convex" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Object Distance <span class="control-value" id="val-objdist">150</span> px</label>
+                    <input type="range" class="control-slider" id="ctrl-objdist" min="60" max="250" value="150">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Concave Lens -->
+      <section class="slide" data-slide="5">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Concave Lens</h2>
+            <p class="slide-description">Diverging lenses spread light rays apart, creating virtual images.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="info-box">
+                <strong>Characteristics:</strong> Always produces upright, smaller, virtual images. Used to correct nearsightedness.
+              </div>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-concave" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Object Distance <span class="control-value" id="val-objdist2">150</span> px</label>
+                    <input type="range" class="control-slider" id="ctrl-objdist2" min="60" max="250" value="150">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: Dispersion -->
+      <section class="slide" data-slide="6">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Dispersion (Prism)</h2>
+            <p class="slide-description">Different wavelengths refract by different amounts, separating white light into colors.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="info-box">
+                <strong>Visible spectrum:</strong> Red (700nm) bends least, violet (400nm) bends most.
+              </div>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-prism" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Prism Angle <span class="control-value" id="val-prismangle">60</span> deg</label>
+                    <input type="range" class="control-slider" id="ctrl-prismangle" min="30" max="80" value="60">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: Summary -->
+      <section class="slide" data-slide="7">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Key Concepts</h2>
+            <p class="slide-description">The fundamental principles of optics.</p>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 18l6-6-6-6"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Reflection</h3>
+              <p class="summary-text">Angle in = Angle out</p>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Refraction</h3>
+              <p class="summary-text">Light bends at interfaces</p>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Lenses</h3>
+              <p class="summary-text">Converge or diverge rays</p>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v20M2 12h20"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Dispersion</h3>
+              <p class="summary-text">Wavelength-dependent bending</p>
+            </div>
+          </div>
+          <div class="info-box" style="text-align: center; margin-top: var(--space-6);">
+            <span>Continue exploring physics</span>
+            <a href="../../index.html" style="color: var(--color-accent); margin-left: var(--space-2);">View All Presentations</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Keyboard Hints -->
+    <div class="keyboard-hints">
+      <div class="hint-item"><span class="hint-key">Arrows</span> Navigate</div>
+      <div class="hint-item"><span class="hint-key">Space</span> Pause</div>
+      <div class="hint-item"><span class="hint-key">R</span> Reset</div>
+    </div>
+  </div>
+
+  <script src="../../scripts/simulation-core.js"></script>
+  <script src="optics.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\[', right: '\\]', display: true},
+          {left: '$', right: '$', display: false},
+          {left: '\\(', right: '\\)', display: false}
+        ]
+      });
+    });
+  </script>
+</body>
+</html>

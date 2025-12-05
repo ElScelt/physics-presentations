@@ -1,0 +1,26 @@
+/**
+ * Optics Presentation - Styles
+ */
+@import url('../../styles/presentation.css');
+
+/* Optics accent color */
+.title-line {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #f472b6 20%, 
+    #ec4899 50%, 
+    #f472b6 80%, 
+    transparent 100%
+  );
+}
+
+.progress-dot.active {
+  background: #f472b6;
+}
+
+.control-value,
+.parameter-symbol,
+.info-box strong {
+  color: #f472b6;
+}
+

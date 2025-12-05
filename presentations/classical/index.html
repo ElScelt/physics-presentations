@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive presentation on classical mechanics including projectile motion, pendulums, springs, and collisions.">
+  <title>Classical Mechanics | Physics Presentations</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="presentation">
+    <!-- Navigation -->
+    <nav class="presentation-nav">
+      <div class="nav-left">
+        <a href="../../index.html" class="nav-home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <span class="nav-title">Classical Mechanics</span>
+      </div>
+      
+      <div class="nav-center">
+        <div class="progress-indicator">
+          <div class="progress-dots" id="progress-dots"></div>
+          <span class="progress-text"><span id="current-slide">1</span> / <span id="total-slides">9</span></span>
+        </div>
+      </div>
+      
+      <div class="nav-right">
+        <button class="nav-btn" id="btn-prev" title="Previous slide" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <button class="nav-btn" id="btn-next" title="Next slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Slides Container -->
+    <div class="slides-container">
+      
+      <!-- Slide 1: Title -->
+      <section class="slide active" data-slide="0">
+        <div class="slide-inner title-slide">
+          <div class="title-decoration">
+            <div class="title-line"></div>
+            <div class="title-line"></div>
+            <div class="title-line"></div>
+          </div>
+          <h1 class="slide-title-main">Classical Mechanics</h1>
+          <p class="slide-subtitle">The Physics of Motion, Forces, and Energy</p>
+          <div class="slide-meta">
+            <span>Interactive Physics Presentation</span>
+            <span class="slide-meta-divider"></span>
+            <span>Use arrow keys to navigate</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: Projectile Motion -->
+      <section class="slide" data-slide="1">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Projectile Motion</h2>
+            <p class="slide-description">Objects moving under the influence of gravity follow parabolic trajectories.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[x = v_0 \cos\theta \cdot t\]
+                \[y = v_0 \sin\theta \cdot t - \frac{1}{2}gt^2\]
+              </div>
+              <ul class="parameter-list">
+                <li class="parameter-item"><span class="parameter-symbol">v0</span><span class="parameter-desc">Initial velocity</span></li>
+                <li class="parameter-item"><span class="parameter-symbol">theta</span><span class="parameter-desc">Launch angle</span></li>
+                <li class="parameter-item"><span class="parameter-symbol">g</span><span class="parameter-desc">Gravitational acceleration (9.8 m/s^2)</span></li>
+              </ul>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-projectile" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Launch Angle <span class="control-value" id="val-angle">45</span> deg</label>
+                    <input type="range" class="control-slider" id="ctrl-angle" min="10" max="80" value="45">
+                  </div>
+                  <div class="control-group">
+                    <label class="control-label">Initial Velocity <span class="control-value" id="val-velocity">50</span> m/s</label>
+                    <input type="range" class="control-slider" id="ctrl-velocity" min="20" max="100" value="50">
+                  </div>
+                </div>
+                <button class="mode-btn" id="btn-fire">Launch</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Simple Pendulum -->
+      <section class="slide" data-slide="2">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Simple Pendulum</h2>
+            <p class="slide-description">A mass swinging on a string exhibits simple harmonic motion for small angles.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[T = 2\pi\sqrt{\frac{L}{g}}\]
+              </div>
+              <div class="info-box">
+                <strong>Key insight:</strong> Period depends only on length and gravity, not on mass or amplitude (for small angles).
+              </div>
+              <ul class="parameter-list">
+                <li class="parameter-item"><span class="parameter-symbol">T</span><span class="parameter-desc">Period of oscillation</span></li>
+                <li class="parameter-item"><span class="parameter-symbol">L</span><span class="parameter-desc">Length of pendulum</span></li>
+              </ul>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-pendulum" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Length <span class="control-value" id="val-length">150</span> cm</label>
+                    <input type="range" class="control-slider" id="ctrl-length" min="50" max="250" value="150">
+                  </div>
+                  <div class="control-group">
+                    <label class="control-label">Initial Angle <span class="control-value" id="val-initangle">30</span> deg</label>
+                    <input type="range" class="control-slider" id="ctrl-initangle" min="5" max="60" value="30">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Spring Oscillation -->
+      <section class="slide" data-slide="3">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Spring-Mass System</h2>
+            <p class="slide-description">Hooke's Law leads to simple harmonic motion in spring systems.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[F = -kx\]
+                \[T = 2\pi\sqrt{\frac{m}{k}}\]
+              </div>
+              <ul class="parameter-list">
+                <li class="parameter-item"><span class="parameter-symbol">k</span><span class="parameter-desc">Spring constant</span></li>
+                <li class="parameter-item"><span class="parameter-symbol">m</span><span class="parameter-desc">Mass of object</span></li>
+                <li class="parameter-item"><span class="parameter-symbol">x</span><span class="parameter-desc">Displacement from equilibrium</span></li>
+              </ul>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-spring" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Spring Constant <span class="control-value" id="val-k">50</span> N/m</label>
+                    <input type="range" class="control-slider" id="ctrl-k" min="10" max="100" value="50">
+                  </div>
+                  <div class="control-group">
+                    <label class="control-label">Mass <span class="control-value" id="val-mass">5</span> kg</label>
+                    <input type="range" class="control-slider" id="ctrl-mass" min="1" max="20" value="5">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Collisions -->
+      <section class="slide" data-slide="4">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Elastic Collisions</h2>
+            <p class="slide-description">Conservation of momentum and kinetic energy in collisions.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[m_1v_1 + m_2v_2 = m_1v_1' + m_2v_2'\]
+              </div>
+              <div class="info-box">
+                <strong>Momentum:</strong> Always conserved in collisions. <strong>Kinetic Energy:</strong> Conserved only in elastic collisions.
+              </div>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-collision" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Mass Ratio <span class="control-value" id="val-ratio">1</span>:1</label>
+                    <input type="range" class="control-slider" id="ctrl-ratio" min="1" max="5" value="1" step="0.5">
+                  </div>
+                </div>
+                <button class="mode-btn" id="btn-collide">Start Collision</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Friction -->
+      <section class="slide" data-slide="5">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Friction Forces</h2>
+            <p class="slide-description">Friction opposes motion and depends on surface properties.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[f_s \leq \mu_s N\]
+                \[f_k = \mu_k N\]
+              </div>
+              <ul class="parameter-list">
+                <li class="parameter-item"><span class="parameter-symbol">mu_s</span><span class="parameter-desc">Static friction coefficient</span></li>
+                <li class="parameter-item"><span class="parameter-symbol">mu_k</span><span class="parameter-desc">Kinetic friction coefficient</span></li>
+                <li class="parameter-item"><span class="parameter-symbol">N</span><span class="parameter-desc">Normal force</span></li>
+              </ul>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-friction" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Friction Coeff <span class="control-value" id="val-mu">0.3</span></label>
+                    <input type="range" class="control-slider" id="ctrl-mu" min="0" max="100" value="30">
+                  </div>
+                  <div class="control-group">
+                    <label class="control-label">Incline Angle <span class="control-value" id="val-incline">20</span> deg</label>
+                    <input type="range" class="control-slider" id="ctrl-incline" min="0" max="60" value="20">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: Circular Motion -->
+      <section class="slide" data-slide="6">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Circular Motion</h2>
+            <p class="slide-description">Objects in circular motion require centripetal acceleration.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[a_c = \frac{v^2}{r} = \omega^2 r\]
+                \[F_c = \frac{mv^2}{r}\]
+              </div>
+              <ul class="parameter-list">
+                <li class="parameter-item"><span class="parameter-symbol">a_c</span><span class="parameter-desc">Centripetal acceleration</span></li>
+                <li class="parameter-item"><span class="parameter-symbol">omega</span><span class="parameter-desc">Angular velocity</span></li>
+                <li class="parameter-item"><span class="parameter-symbol">r</span><span class="parameter-desc">Radius of circle</span></li>
+              </ul>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-circular" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Angular Velocity <span class="control-value" id="val-omega">2</span> rad/s</label>
+                    <input type="range" class="control-slider" id="ctrl-omega" min="1" max="8" value="2">
+                  </div>
+                  <div class="control-group">
+                    <label class="control-label">Radius <span class="control-value" id="val-radius">100</span> px</label>
+                    <input type="range" class="control-slider" id="ctrl-radius" min="50" max="150" value="100">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: Energy Conservation -->
+      <section class="slide" data-slide="7">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Energy Conservation</h2>
+            <p class="slide-description">Total mechanical energy remains constant in conservative systems.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[E = KE + PE = \frac{1}{2}mv^2 + mgh\]
+              </div>
+              <div class="info-box">
+                <strong>Key principle:</strong> Energy cannot be created or destroyed, only transformed between kinetic and potential forms.
+              </div>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-energy" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Drop Height <span class="control-value" id="val-height">80</span>%</label>
+                    <input type="range" class="control-slider" id="ctrl-height" min="20" max="100" value="80">
+                  </div>
+                </div>
+                <button class="mode-btn" id="btn-drop">Drop Ball</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 9: Summary -->
+      <section class="slide" data-slide="8">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Key Concepts</h2>
+            <p class="slide-description">The fundamental principles of classical mechanics.</p>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Newton's Laws</h3>
+              <p class="summary-text">F = ma governs all motion</p>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 6v6l4 2"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Oscillations</h3>
+              <p class="summary-text">Periodic motion in springs and pendulums</p>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Energy</h3>
+              <p class="summary-text">Conservation in closed systems</p>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Momentum</h3>
+              <p class="summary-text">Conserved in all collisions</p>
+            </div>
+          </div>
+          <div class="info-box" style="text-align: center; margin-top: var(--space-6);">
+            <span>Continue exploring physics</span>
+            <a href="../../index.html" style="color: var(--color-accent); margin-left: var(--space-2);">View All Presentations</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Keyboard Hints -->
+    <div class="keyboard-hints">
+      <div class="hint-item"><span class="hint-key">Arrows</span> Navigate</div>
+      <div class="hint-item"><span class="hint-key">Space</span> Pause</div>
+      <div class="hint-item"><span class="hint-key">R</span> Reset</div>
+    </div>
+  </div>
+
+  <script src="../../scripts/simulation-core.js"></script>
+  <script src="classical.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\[', right: '\\]', display: true},
+          {left: '$', right: '$', display: false},
+          {left: '\\(', right: '\\)', display: false}
+        ]
+      });
+    });
+  </script>
+</body>
+</html>

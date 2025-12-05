@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive presentation on electromagnetism including electric fields, magnetic fields, and electromagnetic waves.">
+  <title>Electromagnetism | Physics Presentations</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --color-accent: #8b5cf6;
+      --color-accent-hover: #7c3aed;
+      --color-accent-muted: rgba(139, 92, 246, 0.15);
+    }
+    
+    .title-line {
+      background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--color-accent) 20%, 
+        #a78bfa 50%, 
+        var(--color-accent) 80%, 
+        transparent 100%
+      );
+    }
+  </style>
+</head>
+<body>
+  <div class="presentation">
+    <nav class="presentation-nav">
+      <div class="nav-left">
+        <a href="../../index.html" class="nav-home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <span class="nav-title">Electromagnetism</span>
+      </div>
+      
+      <div class="nav-center">
+        <div class="progress-indicator">
+          <div class="progress-dots" id="progress-dots"></div>
+          <span class="progress-text"><span id="current-slide">1</span> / <span id="total-slides">8</span></span>
+        </div>
+      </div>
+      
+      <div class="nav-right">
+        <button class="nav-btn" id="btn-prev" title="Previous slide" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <button class="nav-btn" id="btn-next" title="Next slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="slides-container">
+      
+      <!-- Slide 1: Title -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-inner title-slide">
+          <div class="title-decoration">
+            <div class="title-line"></div>
+            <div class="title-line"></div>
+            <div class="title-line"></div>
+          </div>
+          <h1 class="slide-title-main">Electromagnetism</h1>
+          <p class="slide-subtitle">Fields, Forces, and Waves</p>
+          <div class="slide-meta">
+            <span>Interactive Physics Presentation</span>
+            <span class="slide-meta-divider"></span>
+            <span>Use arrow keys to navigate</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: Electric Fields -->
+      <section class="slide" data-slide="2">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Electric Fields</h2>
+            <p class="slide-description">
+              A charge creates an electric field that exerts force on other charges. Field lines show direction and strength.
+            </p>
+          </div>
+          
+          <div class="math-block centered">
+            $$\vec{E} = k_e \frac{q}{r^2}\hat{r}$$
+          </div>
+          
+          <canvas id="canvas-efield" class="simulation-canvas tall"></canvas>
+          
+          <div class="controls-panel">
+            <div class="controls-grid">
+              <div class="control-group">
+                <label class="control-label">Charge 1 <span class="control-value" id="val-q1">+1</span> C</label>
+                <input type="range" class="control-slider" id="ctrl-q1" min="-3" max="3" value="1" step="1">
+              </div>
+              <div class="control-group">
+                <label class="control-label">Charge 2 <span class="control-value" id="val-q2">-1</span> C</label>
+                <input type="range" class="control-slider" id="ctrl-q2" min="-3" max="3" value="-1" step="1">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Coulomb's Law -->
+      <section class="slide" data-slide="3">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Coulomb's Law</h2>
+            <p class="slide-description">
+              The force between two point charges is proportional to the product of charges and inversely proportional to distance squared.
+            </p>
+          </div>
+          
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                $$\vec{F} = k_e \frac{q_1 q_2}{r^2}\hat{r}$$
+              </div>
+              
+              <ul class="parameter-list">
+                <li class="parameter-item">
+                  <span class="parameter-symbol">$k_e$</span>
+                  <span class="parameter-desc">Coulomb's constant: $8.99 \times 10^9$ N m²/C²</span>
+                </li>
+                <li class="parameter-item">
+                  <span class="parameter-symbol">q</span>
+                  <span class="parameter-desc">Electric charges (Coulombs)</span>
+                </li>
+                <li class="parameter-item">
+                  <span class="parameter-symbol">r</span>
+                  <span class="parameter-desc">Distance between charges</span>
+                </li>
+              </ul>
+              
+              <div class="info-box">
+                Like charges repel; opposite charges attract.
+              </div>
+            </div>
+            
+            <div class="visual-column">
+              <canvas id="canvas-coulomb" class="simulation-canvas tall"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Magnetic Fields -->
+      <section class="slide" data-slide="4">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Magnetic Fields</h2>
+            <p class="slide-description">
+              Moving charges create magnetic fields. Current-carrying wires produce circular field patterns.
+            </p>
+          </div>
+          
+          <div class="math-block centered">
+            $$\vec{B} = \frac{\mu_0 I}{2\pi r}\hat{\phi}$$
+          </div>
+          
+          <canvas id="canvas-bfield" class="simulation-canvas tall"></canvas>
+          
+          <div class="controls-panel">
+            <div class="controls-grid">
+              <div class="control-group">
+                <label class="control-label">Current <span class="control-value" id="val-current">5</span> A</label>
+                <input type="range" class="control-slider" id="ctrl-current" min="-10" max="10" value="5">
+              </div>
+            </div>
+          </div>
+          
+          <div class="info-box">
+            <strong>Right-hand rule:</strong> Thumb points in current direction, fingers curl in field direction.
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Lorentz Force -->
+      <section class="slide" data-slide="5">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Lorentz Force</h2>
+            <p class="slide-description">
+              A charged particle moving through electromagnetic fields experiences a force from both.
+            </p>
+          </div>
+          
+          <div class="math-block centered">
+            $$\vec{F} = q(\vec{E} + \vec{v} \times \vec{B})$$
+          </div>
+          
+          <canvas id="canvas-lorentz" class="simulation-canvas tall"></canvas>
+          
+          <div class="controls-panel">
+            <div class="controls-grid">
+              <div class="control-group">
+                <label class="control-label">B-field <span class="control-value" id="val-bstrength">5</span> T</label>
+                <input type="range" class="control-slider" id="ctrl-bstrength" min="1" max="10" value="5">
+              </div>
+              <div class="control-group">
+                <label class="control-label">Velocity <span class="control-value" id="val-pvel">3</span> m/s</label>
+                <input type="range" class="control-slider" id="ctrl-pvel" min="1" max="8" value="3">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Electromagnetic Induction -->
+      <section class="slide" data-slide="6">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Electromagnetic Induction</h2>
+            <p class="slide-description">
+              A changing magnetic flux induces an electromotive force (EMF) in a conductor.
+            </p>
+          </div>
+          
+          <div class="math-block centered">
+            $$\mathcal{E} = -\frac{d\Phi_B}{dt}$$
+          </div>
+          
+          <canvas id="canvas-induction" class="simulation-canvas tall"></canvas>
+          
+          <div class="info-box">
+            <strong>Faraday's Law:</strong> The induced EMF equals the negative rate of change of magnetic flux.
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: EM Waves -->
+      <section class="slide" data-slide="7">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Electromagnetic Waves</h2>
+            <p class="slide-description">
+              Oscillating electric and magnetic fields propagate through space as waves, traveling at the speed of light.
+            </p>
+          </div>
+          
+          <canvas id="canvas-emwave" class="simulation-canvas tall"></canvas>
+          
+          <div class="math-block centered">
+            $$c = \frac{1}{\sqrt{\mu_0 \epsilon_0}} = 3 \times 10^8 \text{ m/s}$$
+          </div>
+          
+          <div class="legend">
+            <span class="legend-item"><span class="legend-dot" style="background: #8b5cf6;"></span> Electric Field (E)</span>
+            <span class="legend-item"><span class="legend-dot" style="background: #3b82f6;"></span> Magnetic Field (B)</span>
+            <span class="legend-item"><span class="legend-dot" style="background: #f59e0b;"></span> Propagation Direction</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: Summary -->
+      <section class="slide" data-slide="8">
+        <div class="slide-inner content-slide" style="text-align: center;">
+          <div class="slide-header" style="margin-bottom: var(--space-8);">
+            <h2 class="slide-title">Key Concepts</h2>
+          </div>
+          
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 8v8M8 12h8"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Electric Fields</h3>
+              <p class="summary-text">$E = kq/r^2$</p>
+            </div>
+            
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Magnetic Fields</h3>
+              <p class="summary-text">$B = \mu_0 I / 2\pi r$</p>
+            </div>
+            
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14"/>
+                  <path d="M12 5l7 7-7 7"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Lorentz Force</h3>
+              <p class="summary-text">$F = q(E + v \times B)$</p>
+            </div>
+            
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">EM Waves</h3>
+              <p class="summary-text">$c = 3 \times 10^8$ m/s</p>
+            </div>
+          </div>
+          
+          <div style="margin-top: var(--space-10);">
+            <p style="color: var(--color-text-secondary); margin-bottom: var(--space-4);">Continue exploring physics</p>
+            <a href="../../index.html" class="btn btn-primary">
+              View All Presentations
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="keyboard-hints">
+      <span class="hint-item"><span class="hint-key">Arrows</span> Navigate</span>
+      <span class="hint-item"><span class="hint-key">Space</span> Pause</span>
+      <span class="hint-item"><span class="hint-key">R</span> Reset</span>
+    </div>
+  </div>
+
+  <script src="../../scripts/simulation-core.js"></script>
+  <script src="em.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof renderMathInElement !== 'undefined') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+

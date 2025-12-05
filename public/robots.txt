@@ -1,0 +1,7 @@
+# Physics Presentations - robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap location (update with your actual domain)
+# Sitemap: https://your-domain.vercel.app/sitemap.xml
+

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive presentation on orbital mechanics including gravitation, Kepler's laws, and orbital dynamics.">
+  <title>Orbital Mechanics | Physics Presentations</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --color-accent: #f59e0b;
+      --color-accent-hover: #d97706;
+      --color-accent-muted: rgba(245, 158, 11, 0.15);
+    }
+    
+    .title-line {
+      background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--color-accent) 20%, 
+        #fbbf24 50%, 
+        var(--color-accent) 80%, 
+        transparent 100%
+      );
+    }
+  </style>
+</head>
+<body>
+  <div class="presentation">
+    <nav class="presentation-nav">
+      <div class="nav-left">
+        <a href="../../index.html" class="nav-home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <span class="nav-title">Orbital Mechanics</span>
+      </div>
+      
+      <div class="nav-center">
+        <div class="progress-indicator">
+          <div class="progress-dots" id="progress-dots"></div>
+          <span class="progress-text"><span id="current-slide">1</span> / <span id="total-slides">9</span></span>
+        </div>
+      </div>
+      
+      <div class="nav-right">
+        <button class="nav-btn" id="btn-prev" title="Previous slide" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <button class="nav-btn" id="btn-next" title="Next slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="slides-container">
+      
+      <!-- Slide 1: Title -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-inner title-slide">
+          <div class="title-decoration">
+            <div class="title-line"></div>
+            <div class="title-line"></div>
+            <div class="title-line"></div>
+          </div>
+          <h1 class="slide-title-main">Orbital Mechanics</h1>
+          <p class="slide-subtitle">The Mathematics of Celestial Motion</p>
+          <div class="slide-meta">
+            <span>Interactive Physics Presentation</span>
+            <span class="slide-meta-divider"></span>
+            <span>Use arrow keys to navigate</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: Newton's Law of Gravitation -->
+      <section class="slide" data-slide="2">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Newton's Law of Universal Gravitation</h2>
+            <p class="slide-description">
+              Every particle attracts every other particle with a force proportional to the product of their masses and inversely proportional to the square of the distance between them.
+            </p>
+          </div>
+          
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                $$\vec{F} = -G\frac{m_1 m_2}{r^2}\hat{r}$$
+              </div>
+              
+              <ul class="parameter-list">
+                <li class="parameter-item">
+                  <span class="parameter-symbol">G</span>
+                  <span class="parameter-desc">Gravitational constant: $6.674 \times 10^{-11}$ N m²/kg²</span>
+                </li>
+                <li class="parameter-item">
+                  <span class="parameter-symbol">m</span>
+                  <span class="parameter-desc">Masses of the two objects</span>
+                </li>
+                <li class="parameter-item">
+                  <span class="parameter-symbol">r</span>
+                  <span class="parameter-desc">Distance between centers of mass</span>
+                </li>
+              </ul>
+            </div>
+            
+            <div class="visual-column">
+              <canvas id="canvas-gravity" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Mass 1 <span class="control-value" id="val-mass1">50</span> kg</label>
+                    <input type="range" class="control-slider" id="ctrl-mass1" min="10" max="100" value="50">
+                  </div>
+                  <div class="control-group">
+                    <label class="control-label">Mass 2 <span class="control-value" id="val-mass2">30</span> kg</label>
+                    <input type="range" class="control-slider" id="ctrl-mass2" min="10" max="100" value="30">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Circular Orbits -->
+      <section class="slide" data-slide="3">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Circular Orbits</h2>
+            <p class="slide-description">
+              For a circular orbit, gravitational force provides the centripetal acceleration needed for circular motion.
+            </p>
+          </div>
+          
+          <div class="math-block centered">
+            $$\frac{GMm}{r^2} = \frac{mv^2}{r} \implies v = \sqrt{\frac{GM}{r}}$$
+          </div>
+          
+          <canvas id="canvas-circular" class="simulation-canvas tall"></canvas>
+          
+          <div class="controls-panel">
+            <div class="controls-grid">
+              <div class="control-group">
+                <label class="control-label">Orbital Radius <span class="control-value" id="val-radius">150</span> km</label>
+                <input type="range" class="control-slider" id="ctrl-radius" min="80" max="250" value="150">
+              </div>
+              <div class="control-group">
+                <label class="control-label">Central Mass <span class="control-value" id="val-central">100</span> M</label>
+                <input type="range" class="control-slider" id="ctrl-central" min="50" max="200" value="100">
+              </div>
+            </div>
+          </div>
+          
+          <div class="info-box">
+            <strong>Orbital period:</strong> $T = 2\pi\sqrt{\frac{r^3}{GM}}$ — larger orbits have longer periods
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Kepler's Laws -->
+      <section class="slide" data-slide="4">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Kepler's Laws of Planetary Motion</h2>
+            <p class="slide-description">
+              Johannes Kepler discovered three fundamental laws describing orbital motion.
+            </p>
+          </div>
+          
+          <canvas id="canvas-kepler" class="simulation-canvas tall"></canvas>
+          
+          <div class="controls-panel">
+            <div class="controls-grid">
+              <div class="control-group">
+                <label class="control-label">Eccentricity <span class="control-value" id="val-ecc">0.5</span></label>
+                <input type="range" class="control-slider" id="ctrl-ecc" min="0" max="90" value="50">
+              </div>
+              <div class="control-group">
+                <label class="control-label">Semi-major Axis <span class="control-value" id="val-sma">120</span> km</label>
+                <input type="range" class="control-slider" id="ctrl-sma" min="80" max="200" value="120">
+              </div>
+            </div>
+          </div>
+          
+          <div class="two-columns" style="margin-top: var(--space-4);">
+            <div class="column-panel">
+              <h3 class="panel-title">First Law</h3>
+              <p class="panel-description">Orbits are ellipses with the central body at one focus</p>
+            </div>
+            <div class="column-panel">
+              <h3 class="panel-title">Second Law</h3>
+              <p class="panel-description">Equal areas are swept in equal times (conservation of angular momentum)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Orbital Energy -->
+      <section class="slide" data-slide="5">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Orbital Energy</h2>
+            <p class="slide-description">
+              The total mechanical energy of an orbit is the sum of kinetic and potential energy.
+            </p>
+          </div>
+          
+          <div class="math-block centered">
+            $$E = K + U = \frac{1}{2}mv^2 - \frac{GMm}{r} = -\frac{GMm}{2a}$$
+          </div>
+          
+          <canvas id="canvas-energy" class="simulation-canvas tall"></canvas>
+          
+          <div class="legend">
+            <span class="legend-item"><span class="legend-dot" style="background: #22c55e;"></span> Kinetic Energy</span>
+            <span class="legend-item"><span class="legend-dot" style="background: #ef4444;"></span> Potential Energy</span>
+            <span class="legend-item"><span class="legend-dot" style="background: #f8fafc;"></span> Total Energy</span>
+          </div>
+          
+          <div class="info-box">
+            <strong>Note:</strong> Total energy is always negative for bound orbits. At perihelion, KE is maximum and PE is minimum.
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Escape Velocity -->
+      <section class="slide" data-slide="6">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Escape Velocity</h2>
+            <p class="slide-description">
+              The minimum velocity needed for an object to escape a gravitational field without further propulsion.
+            </p>
+          </div>
+          
+          <div class="math-block centered">
+            $$v_{escape} = \sqrt{\frac{2GM}{r}}$$
+          </div>
+          
+          <canvas id="canvas-escape" class="simulation-canvas tall"></canvas>
+          
+          <div class="controls-panel">
+            <div class="controls-grid">
+              <div class="control-group">
+                <label class="control-label">Launch Velocity <span class="control-value" id="val-launch">100</span>%</label>
+                <input type="range" class="control-slider" id="ctrl-launch" min="50" max="150" value="100">
+              </div>
+              <button class="mode-btn" id="btn-launch" style="align-self: end;">Launch</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: Hohmann Transfer -->
+      <section class="slide" data-slide="7">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Hohmann Transfer Orbit</h2>
+            <p class="slide-description">
+              The most fuel-efficient way to transfer between two circular orbits using an elliptical transfer orbit.
+            </p>
+          </div>
+          
+          <canvas id="canvas-hohmann" class="simulation-canvas tall"></canvas>
+          
+          <div class="controls-panel">
+            <div class="controls-grid">
+              <div class="control-group">
+                <label class="control-label">Inner Orbit <span class="control-value" id="val-inner">80</span> km</label>
+                <input type="range" class="control-slider" id="ctrl-inner" min="60" max="100" value="80">
+              </div>
+              <div class="control-group">
+                <label class="control-label">Outer Orbit <span class="control-value" id="val-outer">180</span> km</label>
+                <input type="range" class="control-slider" id="ctrl-outer" min="150" max="250" value="180">
+              </div>
+              <button class="mode-btn" id="btn-transfer" style="align-self: end;">Start Transfer</button>
+            </div>
+          </div>
+          
+          <div class="math-block compact centered" style="margin-top: var(--space-4);">
+            Transfer time: $t = \frac{1}{2}\sqrt{\frac{4\pi^2 a^3}{GM}}$ where $a = \frac{r_1 + r_2}{2}$
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: Three-Body Problem -->
+      <section class="slide" data-slide="8">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">The Three-Body Problem</h2>
+            <p class="slide-description">
+              With three or more bodies, gravitational interactions become chaotic and generally have no closed-form solution.
+            </p>
+          </div>
+          
+          <canvas id="canvas-threebody" class="simulation-canvas tall"></canvas>
+          
+          <div class="controls-panel">
+            <div class="control-group">
+              <label class="control-label">Initial Configuration</label>
+              <div class="button-group">
+                <button class="mode-btn active" data-config="figure8">Figure-8</button>
+                <button class="mode-btn" data-config="lagrange">Lagrange</button>
+                <button class="mode-btn" data-config="random">Random</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="info-box">
+            <strong>Chaos:</strong> Small changes in initial conditions lead to vastly different outcomes over time.
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 9: Summary -->
+      <section class="slide" data-slide="9">
+        <div class="slide-inner content-slide" style="text-align: center;">
+          <div class="slide-header" style="margin-bottom: var(--space-8);">
+            <h2 class="slide-title">Key Concepts</h2>
+          </div>
+          
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Gravitation</h3>
+              <p class="summary-text">$F \propto \frac{m_1 m_2}{r^2}$</p>
+            </div>
+            
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <ellipse cx="12" cy="12" rx="10" ry="6"/>
+                  <circle cx="6" cy="12" r="2"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Kepler's Laws</h3>
+              <p class="summary-text">Elliptical orbits</p>
+            </div>
+            
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v20M2 12h20"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Orbital Energy</h3>
+              <p class="summary-text">$E = -\frac{GMm}{2a}$</p>
+            </div>
+            
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Escape Velocity</h3>
+              <p class="summary-text">$v_e = \sqrt{2GM/r}$</p>
+            </div>
+          </div>
+          
+          <div style="margin-top: var(--space-10);">
+            <p style="color: var(--color-text-secondary); margin-bottom: var(--space-4);">Continue exploring physics</p>
+            <a href="../../index.html" class="btn btn-primary">
+              View All Presentations
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="keyboard-hints">
+      <span class="hint-item"><span class="hint-key">Arrows</span> Navigate</span>
+      <span class="hint-item"><span class="hint-key">Space</span> Pause</span>
+      <span class="hint-item"><span class="hint-key">R</span> Reset</span>
+    </div>
+  </div>
+
+  <script src="../../scripts/simulation-core.js"></script>
+  <script src="orbital.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof renderMathInElement !== 'undefined') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+

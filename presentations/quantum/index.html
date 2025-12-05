@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive presentation on quantum mechanics including wave functions, uncertainty, and quantum phenomena.">
+  <title>Quantum Mechanics | Physics Presentations</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --color-accent: #06b6d4;
+      --color-accent-hover: #0891b2;
+      --color-accent-muted: rgba(6, 182, 212, 0.15);
+    }
+    
+    .title-line {
+      background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--color-accent) 20%, 
+        #22d3ee 50%, 
+        var(--color-accent) 80%, 
+        transparent 100%
+      );
+    }
+  </style>
+</head>
+<body>
+  <div class="presentation">
+    <nav class="presentation-nav">
+      <div class="nav-left">
+        <a href="../../index.html" class="nav-home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <span class="nav-title">Quantum Mechanics</span>
+      </div>
+      
+      <div class="nav-center">
+        <div class="progress-indicator">
+          <div class="progress-dots" id="progress-dots"></div>
+          <span class="progress-text"><span id="current-slide">1</span> / <span id="total-slides">8</span></span>
+        </div>
+      </div>
+      
+      <div class="nav-right">
+        <button class="nav-btn" id="btn-prev" title="Previous slide" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <button class="nav-btn" id="btn-next" title="Next slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="slides-container">
+      
+      <!-- Slide 1: Title -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-inner title-slide">
+          <div class="title-decoration">
+            <div class="title-line"></div>
+            <div class="title-line"></div>
+            <div class="title-line"></div>
+          </div>
+          <h1 class="slide-title-main">Quantum Mechanics</h1>
+          <p class="slide-subtitle">The Physics of the Very Small</p>
+          <div class="slide-meta">
+            <span>Interactive Physics Presentation</span>
+            <span class="slide-meta-divider"></span>
+            <span>Use arrow keys to navigate</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: Wave Function -->
+      <section class="slide" data-slide="2">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">The Wave Function</h2>
+            <p class="slide-description">
+              In quantum mechanics, particles are described by wave functions that encode probability information.
+            </p>
+          </div>
+          
+          <div class="math-block centered">
+            $$i\hbar\frac{\partial\Psi}{\partial t} = \hat{H}\Psi$$
+          </div>
+          
+          <canvas id="canvas-wavefunction" class="simulation-canvas tall"></canvas>
+          
+          <div class="controls-panel">
+            <div class="controls-grid">
+              <div class="control-group">
+                <label class="control-label">Energy Level (n) <span class="control-value" id="val-nlevel">1</span></label>
+                <input type="range" class="control-slider" id="ctrl-nlevel" min="1" max="5" value="1">
+              </div>
+            </div>
+          </div>
+          
+          <div class="legend">
+            <span class="legend-item"><span class="legend-dot" style="background: #06b6d4;"></span> Wave Function (Psi)</span>
+            <span class="legend-item"><span class="legend-dot" style="background: #8b5cf6;"></span> Probability |Psi|²</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Uncertainty Principle -->
+      <section class="slide" data-slide="3">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Heisenberg's Uncertainty Principle</h2>
+            <p class="slide-description">
+              We cannot simultaneously know both the position and momentum of a particle with arbitrary precision.
+            </p>
+          </div>
+          
+          <div class="math-block centered">
+            $$\Delta x \cdot \Delta p \geq \frac{\hbar}{2}$$
+          </div>
+          
+          <canvas id="canvas-uncertainty" class="simulation-canvas tall"></canvas>
+          
+          <div class="controls-panel">
+            <div class="controls-grid">
+              <div class="control-group">
+                <label class="control-label">Position Uncertainty <span class="control-value" id="val-dx">50</span></label>
+                <input type="range" class="control-slider" id="ctrl-dx" min="10" max="100" value="50">
+              </div>
+            </div>
+          </div>
+          
+          <div class="info-box">
+            <strong>Note:</strong> As position becomes more certain, momentum becomes less certain, and vice versa.
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Double Slit -->
+      <section class="slide" data-slide="4">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Double-Slit Experiment</h2>
+            <p class="slide-description">
+              Even single particles create interference patterns, revealing their wave-like nature.
+            </p>
+          </div>
+          
+          <canvas id="canvas-doubleslit" class="simulation-canvas tall"></canvas>
+          
+          <div class="controls-panel">
+            <div class="controls-grid">
+              <div class="control-group">
+                <label class="control-label">Slit Separation <span class="control-value" id="val-slitsep">40</span> nm</label>
+                <input type="range" class="control-slider" id="ctrl-slitsep" min="20" max="80" value="40">
+              </div>
+              <div class="control-group">
+                <label class="control-label">Wavelength <span class="control-value" id="val-wavelength">20</span> nm</label>
+                <input type="range" class="control-slider" id="ctrl-wavelength" min="10" max="40" value="20">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Quantum Tunneling -->
+      <section class="slide" data-slide="5">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Quantum Tunneling</h2>
+            <p class="slide-description">
+              Particles can pass through energy barriers that would be impossible classically.
+            </p>
+          </div>
+          
+          <canvas id="canvas-tunneling" class="simulation-canvas tall"></canvas>
+          
+          <div class="controls-panel">
+            <div class="controls-grid">
+              <div class="control-group">
+                <label class="control-label">Barrier Height <span class="control-value" id="val-barrier">70</span>%</label>
+                <input type="range" class="control-slider" id="ctrl-barrier" min="20" max="100" value="70">
+              </div>
+              <div class="control-group">
+                <label class="control-label">Barrier Width <span class="control-value" id="val-bwidth">40</span> nm</label>
+                <input type="range" class="control-slider" id="ctrl-bwidth" min="20" max="80" value="40">
+              </div>
+            </div>
+          </div>
+          
+          <div class="math-block compact centered">
+            Transmission probability: $T \approx e^{-2\kappa d}$ where $\kappa = \sqrt{2m(V-E)}/\hbar$
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Superposition -->
+      <section class="slide" data-slide="6">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Quantum Superposition</h2>
+            <p class="slide-description">
+              A quantum system can exist in multiple states simultaneously until measured.
+            </p>
+          </div>
+          
+          <div class="math-block centered">
+            $$|\psi\rangle = \alpha|0\rangle + \beta|1\rangle, \quad |\alpha|^2 + |\beta|^2 = 1$$
+          </div>
+          
+          <canvas id="canvas-superposition" class="simulation-canvas tall"></canvas>
+          
+          <div class="controls-panel">
+            <div class="controls-grid">
+              <div class="control-group">
+                <label class="control-label">State Amplitude <span class="control-value" id="val-alpha">50</span>%</label>
+                <input type="range" class="control-slider" id="ctrl-alpha" min="0" max="100" value="50">
+              </div>
+              <button class="mode-btn" id="btn-measure" style="align-self: end;">Measure</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: Energy Quantization -->
+      <section class="slide" data-slide="7">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Energy Quantization</h2>
+            <p class="slide-description">
+              In bound systems, energy can only take discrete values, not continuous ones.
+            </p>
+          </div>
+          
+          <div class="math-block centered">
+            $$E_n = \frac{n^2\pi^2\hbar^2}{2mL^2}$$
+          </div>
+          
+          <canvas id="canvas-quantization" class="simulation-canvas tall"></canvas>
+          
+          <div class="info-box">
+            <strong>Particle in a box:</strong> Only standing waves that fit within the box are allowed, quantizing energy.
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: Summary -->
+      <section class="slide" data-slide="8">
+        <div class="slide-inner content-slide" style="text-align: center;">
+          <div class="slide-header" style="margin-bottom: var(--space-8);">
+            <h2 class="slide-title">Key Concepts</h2>
+          </div>
+          
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Wave Functions</h3>
+              <p class="summary-text">$|\psi|^2$ = probability</p>
+            </div>
+            
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 6v6l4 2"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Uncertainty</h3>
+              <p class="summary-text">$\Delta x \Delta p \geq \hbar/2$</p>
+            </div>
+            
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14"/>
+                  <path d="M12 5v14"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Superposition</h3>
+              <p class="summary-text">Multiple states</p>
+            </div>
+            
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <path d="M3 9h18M9 21V9"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Quantization</h3>
+              <p class="summary-text">Discrete energy</p>
+            </div>
+          </div>
+          
+          <div style="margin-top: var(--space-10);">
+            <p style="color: var(--color-text-secondary); margin-bottom: var(--space-4);">Continue exploring physics</p>
+            <a href="../../index.html" class="btn btn-primary">
+              View All Presentations
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="keyboard-hints">
+      <span class="hint-item"><span class="hint-key">Arrows</span> Navigate</span>
+      <span class="hint-item"><span class="hint-key">Space</span> Pause</span>
+      <span class="hint-item"><span class="hint-key">R</span> Reset</span>
+    </div>
+  </div>
+
+  <script src="../../scripts/simulation-core.js"></script>
+  <script src="quantum.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof renderMathInElement !== 'undefined') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+

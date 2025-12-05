@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive presentation on nuclear physics including radioactive decay, fission, and fusion.">
+  <title>Nuclear Physics | Physics Presentations</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="presentation">
+    <!-- Navigation -->
+    <nav class="presentation-nav">
+      <div class="nav-left">
+        <a href="../../index.html" class="nav-home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <span class="nav-title">Nuclear Physics</span>
+      </div>
+      
+      <div class="nav-center">
+        <div class="progress-indicator">
+          <div class="progress-dots" id="progress-dots"></div>
+          <span class="progress-text"><span id="current-slide">1</span> / <span id="total-slides">8</span></span>
+        </div>
+      </div>
+      
+      <div class="nav-right">
+        <button class="nav-btn" id="btn-prev" title="Previous slide" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <button class="nav-btn" id="btn-next" title="Next slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Slides Container -->
+    <div class="slides-container">
+      
+      <!-- Slide 1: Title -->
+      <section class="slide active" data-slide="0">
+        <div class="slide-inner title-slide">
+          <div class="title-decoration">
+            <div class="title-line"></div>
+            <div class="title-line"></div>
+            <div class="title-line"></div>
+          </div>
+          <h1 class="slide-title-main">Nuclear Physics</h1>
+          <p class="slide-subtitle">The Physics of Atomic Nuclei and Nuclear Reactions</p>
+          <div class="slide-meta">
+            <span>Interactive Physics Presentation</span>
+            <span class="slide-meta-divider"></span>
+            <span>Use arrow keys to navigate</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: Atomic Structure -->
+      <section class="slide" data-slide="1">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Atomic Structure</h2>
+            <p class="slide-description">Nuclei contain protons and neutrons held together by the strong force.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[A = Z + N\]
+              </div>
+              <ul class="parameter-list">
+                <li class="parameter-item"><span class="parameter-symbol">A</span><span class="parameter-desc">Mass number (total nucleons)</span></li>
+                <li class="parameter-item"><span class="parameter-symbol">Z</span><span class="parameter-desc">Atomic number (protons)</span></li>
+                <li class="parameter-item"><span class="parameter-symbol">N</span><span class="parameter-desc">Neutron number</span></li>
+              </ul>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-atom" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Protons (Z) <span class="control-value" id="val-protons">6</span></label>
+                    <input type="range" class="control-slider" id="ctrl-protons" min="1" max="20" value="6">
+                  </div>
+                  <div class="control-group">
+                    <label class="control-label">Neutrons (N) <span class="control-value" id="val-neutrons">6</span></label>
+                    <input type="range" class="control-slider" id="ctrl-neutrons" min="0" max="25" value="6">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Radioactive Decay -->
+      <section class="slide" data-slide="2">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Radioactive Decay</h2>
+            <p class="slide-description">Unstable nuclei spontaneously transform, emitting radiation.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[N(t) = N_0 e^{-\lambda t}\]
+                \[N(t) = N_0 \left(\frac{1}{2}\right)^{t/t_{1/2}}\]
+              </div>
+              <ul class="parameter-list">
+                <li class="parameter-item"><span class="parameter-symbol">lambda</span><span class="parameter-desc">Decay constant</span></li>
+                <li class="parameter-item"><span class="parameter-symbol">t_1/2</span><span class="parameter-desc">Half-life</span></li>
+              </ul>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-decay" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Half-life <span class="control-value" id="val-halflife">5</span> s</label>
+                    <input type="range" class="control-slider" id="ctrl-halflife" min="1" max="20" value="5">
+                  </div>
+                </div>
+                <button class="mode-btn" id="btn-decay">Start Decay</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Radiation Types -->
+      <section class="slide" data-slide="3">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Alpha, Beta, Gamma Radiation</h2>
+            <p class="slide-description">Three types of nuclear radiation with different properties.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="info-box">
+                <strong>Alpha:</strong> Helium nuclei (heavy, low penetration)<br>
+                <strong>Beta:</strong> Electrons (medium penetration)<br>
+                <strong>Gamma:</strong> High-energy photons (high penetration)
+              </div>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-radiation" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Radiation Type</label>
+                    <div class="button-group">
+                      <button class="mode-btn active" data-type="alpha">Alpha</button>
+                      <button class="mode-btn" data-type="beta">Beta</button>
+                      <button class="mode-btn" data-type="gamma">Gamma</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Binding Energy -->
+      <section class="slide" data-slide="4">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Binding Energy</h2>
+            <p class="slide-description">Mass defect converts to binding energy via E=mc2.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[E_b = \Delta m \cdot c^2\]
+              </div>
+              <div class="info-box">
+                <strong>Iron-56</strong> has the highest binding energy per nucleon, making it the most stable nucleus in the universe.
+              </div>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-binding" class="simulation-canvas tall"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Fission -->
+      <section class="slide" data-slide="5">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Nuclear Fission</h2>
+            <p class="slide-description">Heavy nuclei split into lighter fragments, releasing energy.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="info-box">
+                <strong>Chain reaction:</strong> Each fission releases neutrons that can trigger more fissions. U-235 fission releases ~200 MeV per event.
+              </div>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-fission" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <button class="mode-btn" id="btn-fission">Trigger Fission</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: Fusion -->
+      <section class="slide" data-slide="6">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Nuclear Fusion</h2>
+            <p class="slide-description">Light nuclei combine to form heavier ones, powering stars.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[{^2_1H} + {^3_1H} \rightarrow {^4_2He} + n + 17.6 \text{ MeV}\]
+              </div>
+              <div class="info-box">
+                <strong>Stellar fusion:</strong> The Sun fuses 600 million tons of hydrogen per second.
+              </div>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-fusion" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <button class="mode-btn" id="btn-fusion">Trigger Fusion</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: Summary -->
+      <section class="slide" data-slide="7">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Key Concepts</h2>
+            <p class="slide-description">The fundamental principles of nuclear physics.</p>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="3"/>
+                  <circle cx="12" cy="12" r="8"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Strong Force</h3>
+              <p class="summary-text">Binds nucleons together</p>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Radioactivity</h3>
+              <p class="summary-text">Spontaneous nuclear decay</p>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Fission</h3>
+              <p class="summary-text">Splitting heavy nuclei</p>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 8v8M8 12h8"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Fusion</h3>
+              <p class="summary-text">Combining light nuclei</p>
+            </div>
+          </div>
+          <div class="info-box" style="text-align: center; margin-top: var(--space-6);">
+            <span>Continue exploring physics</span>
+            <a href="../../index.html" style="color: var(--color-accent); margin-left: var(--space-2);">View All Presentations</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Keyboard Hints -->
+    <div class="keyboard-hints">
+      <div class="hint-item"><span class="hint-key">Arrows</span> Navigate</div>
+      <div class="hint-item"><span class="hint-key">Space</span> Pause</div>
+      <div class="hint-item"><span class="hint-key">R</span> Reset</div>
+    </div>
+  </div>
+
+  <script src="../../scripts/simulation-core.js"></script>
+  <script src="nuclear.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\[', right: '\\]', display: true},
+          {left: '$', right: '$', display: false},
+          {left: '\\(', right: '\\)', display: false}
+        ]
+      });
+    });
+  </script>
+</body>
+</html>

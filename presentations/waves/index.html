@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive presentation on wave mechanics including interference, superposition, standing waves, and the Doppler effect.">
+  <title>Wave Mechanics | Physics Presentations</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="presentation">
+    <!-- Navigation -->
+    <nav class="presentation-nav">
+      <div class="nav-left">
+        <a href="../../index.html" class="nav-home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <span class="nav-title">Wave Mechanics</span>
+      </div>
+      
+      <div class="nav-center">
+        <div class="progress-indicator">
+          <div class="progress-dots" id="progress-dots"></div>
+          <span class="progress-text"><span id="current-slide">1</span> / <span id="total-slides">8</span></span>
+        </div>
+      </div>
+      
+      <div class="nav-right">
+        <button class="nav-btn" id="btn-prev" title="Previous slide" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <button class="nav-btn" id="btn-next" title="Next slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Slides Container -->
+    <div class="slides-container">
+      
+      <!-- Slide 1: Title -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-inner title-slide">
+          <div class="title-decoration">
+            <div class="title-line"></div>
+            <div class="title-line"></div>
+            <div class="title-line"></div>
+          </div>
+          <h1 class="slide-title-main">Wave Mechanics</h1>
+          <p class="slide-subtitle">The Mathematics of Oscillation and Interference</p>
+          <div class="slide-meta">
+            <span>Interactive Physics Presentation</span>
+            <span class="slide-meta-divider"></span>
+            <span>Use arrow keys to navigate</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: What is a Wave -->
+      <section class="slide" data-slide="2">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">What is a Wave?</h2>
+            <p class="slide-description">
+              A wave is a disturbance that transfers energy through space or a medium without transferring matter.
+            </p>
+          </div>
+          
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                $$y(x, t) = A \sin(kx - \omega t + \phi)$$
+              </div>
+              
+              <ul class="parameter-list">
+                <li class="parameter-item">
+                  <span class="parameter-symbol">A</span>
+                  <span class="parameter-desc">Amplitude - maximum displacement from equilibrium</span>
+                </li>
+                <li class="parameter-item">
+                  <span class="parameter-symbol">k</span>
+                  <span class="parameter-desc">Wave number - $k = 2\pi/\lambda$</span>
+                </li>
+                <li class="parameter-item">
+                  <span class="parameter-symbol">$\omega$</span>
+                  <span class="parameter-desc">Angular frequency - $\omega = 2\pi f$</span>
+                </li>
+                <li class="parameter-item">
+                  <span class="parameter-symbol">$\phi$</span>
+                  <span class="parameter-desc">Phase constant - initial phase offset</span>
+                </li>
+              </ul>
+            </div>
+            
+            <div class="visual-column">
+              <canvas id="canvas-basic-wave" class="simulation-canvas"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Amplitude <span class="control-value" id="val-amplitude">40</span> px</label>
+                    <input type="range" class="control-slider" id="ctrl-amplitude" min="10" max="80" value="40">
+                  </div>
+                  <div class="control-group">
+                    <label class="control-label">Frequency <span class="control-value" id="val-frequency">3</span> Hz</label>
+                    <input type="range" class="control-slider" id="ctrl-frequency" min="1" max="8" value="3">
+                  </div>
+                  <div class="control-group">
+                    <label class="control-label">Wavelength <span class="control-value" id="val-wavelength">100</span> px</label>
+                    <input type="range" class="control-slider" id="ctrl-wavelength" min="40" max="200" value="100">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Superposition -->
+      <section class="slide" data-slide="3">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">The Superposition Principle</h2>
+            <p class="slide-description">
+              When two or more waves meet, the resulting displacement is the algebraic sum of individual displacements.
+            </p>
+          </div>
+          
+          <div class="math-block centered">
+            $$y_{total} = y_1 + y_2 = A_1\sin(k_1x - \omega_1 t) + A_2\sin(k_2x - \omega_2 t)$$
+          </div>
+          
+          <canvas id="canvas-superposition" class="simulation-canvas tall"></canvas>
+          
+          <div class="controls-panel">
+            <div class="controls-grid">
+              <div class="control-group">
+                <label class="control-label">Wave 1 Amp <span class="control-value" id="val-amp1">30</span> px</label>
+                <input type="range" class="control-slider" id="ctrl-amp1" min="10" max="50" value="30">
+              </div>
+              <div class="control-group">
+                <label class="control-label">Wave 1 Freq <span class="control-value" id="val-freq1">3</span> Hz</label>
+                <input type="range" class="control-slider" id="ctrl-freq1" min="1" max="8" value="3">
+              </div>
+              <div class="control-group">
+                <label class="control-label">Wave 2 Amp <span class="control-value" id="val-amp2">30</span> px</label>
+                <input type="range" class="control-slider" id="ctrl-amp2" min="10" max="50" value="30">
+              </div>
+              <div class="control-group">
+                <label class="control-label">Wave 2 Freq <span class="control-value" id="val-freq2">5</span> Hz</label>
+                <input type="range" class="control-slider" id="ctrl-freq2" min="1" max="8" value="5">
+              </div>
+            </div>
+          </div>
+          
+          <div class="legend">
+            <span class="legend-item"><span class="legend-dot" style="background: #3b82f6;"></span> Wave 1</span>
+            <span class="legend-item"><span class="legend-dot" style="background: #06b6d4;"></span> Wave 2</span>
+            <span class="legend-item"><span class="legend-dot" style="background: #f8fafc;"></span> Superposition</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Interference -->
+      <section class="slide" data-slide="4">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Constructive and Destructive Interference</h2>
+            <p class="slide-description">
+              The phase difference between waves determines whether they reinforce or cancel each other.
+            </p>
+          </div>
+          
+          <div class="two-columns">
+            <div class="column-panel constructive">
+              <h3 class="panel-title success">Constructive Interference</h3>
+              <p class="panel-description">Waves in phase - amplitudes add</p>
+              <div class="math-block compact">
+                $$\Delta\phi = 0, 2\pi, 4\pi, ...$$
+              </div>
+              <canvas id="canvas-constructive" class="mini-canvas"></canvas>
+            </div>
+            
+            <div class="column-panel destructive">
+              <h3 class="panel-title error">Destructive Interference</h3>
+              <p class="panel-description">Waves out of phase - amplitudes cancel</p>
+              <div class="math-block compact">
+                $$\Delta\phi = \pi, 3\pi, 5\pi, ...$$
+              </div>
+              <canvas id="canvas-destructive" class="mini-canvas"></canvas>
+            </div>
+          </div>
+          
+          <div class="control-group" style="margin-top: var(--space-6); text-align: center;">
+            <label class="control-label" style="margin-bottom: var(--space-3); display: block;">
+              Phase Difference: <span class="control-value" id="val-phase">0</span>&deg;
+            </label>
+            <input type="range" class="control-slider" id="ctrl-phase" min="0" max="360" value="0" style="max-width: 500px; margin: 0 auto; display: block;">
+          </div>
+          
+          <canvas id="canvas-phase" class="simulation-canvas short" style="margin-top: var(--space-4);"></canvas>
+        </div>
+      </section>
+
+      <!-- Slide 5: Standing Waves -->
+      <section class="slide" data-slide="5">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Standing Waves</h2>
+            <p class="slide-description">
+              When two identical waves travel in opposite directions, they create a standing wave pattern with fixed nodes and antinodes.
+            </p>
+          </div>
+          
+          <div class="math-block centered">
+            $$y = 2A\sin(kx)\cos(\omega t)$$
+          </div>
+          
+          <canvas id="canvas-standing" class="simulation-canvas tall"></canvas>
+          
+          <div class="controls-panel">
+            <div class="control-group">
+              <label class="control-label">Harmonic Mode (n)</label>
+              <div class="button-group">
+                <button class="mode-btn active" data-mode="1">n = 1</button>
+                <button class="mode-btn" data-mode="2">n = 2</button>
+                <button class="mode-btn" data-mode="3">n = 3</button>
+                <button class="mode-btn" data-mode="4">n = 4</button>
+                <button class="mode-btn" data-mode="5">n = 5</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="info-box">
+            <strong>Resonant frequencies:</strong> For a string of length L, the allowed frequencies are 
+            $f_n = \frac{nv}{2L}$ where n = 1, 2, 3, ...
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Two-Source Interference -->
+      <section class="slide" data-slide="6">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Two-Source Interference</h2>
+            <p class="slide-description">
+              Two coherent point sources create an interference pattern based on path length differences.
+            </p>
+          </div>
+          
+          <canvas id="canvas-twosource" class="simulation-canvas tall"></canvas>
+          
+          <div class="controls-panel">
+            <div class="controls-grid">
+              <div class="control-group">
+                <label class="control-label">Source Freq <span class="control-value" id="val-srcfreq">8</span> Hz</label>
+                <input type="range" class="control-slider" id="ctrl-srcfreq" min="3" max="15" value="8">
+              </div>
+              <div class="control-group">
+                <label class="control-label">Separation <span class="control-value" id="val-srcsep">100</span> px</label>
+                <input type="range" class="control-slider" id="ctrl-srcsep" min="30" max="200" value="100">
+              </div>
+            </div>
+          </div>
+          
+          <div class="math-block compact centered" style="margin-top: var(--space-4);">
+            Path difference: $\Delta r = |r_1 - r_2| = m\lambda$ (constructive) or $(m + \tfrac{1}{2})\lambda$ (destructive)
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: Doppler Effect -->
+      <section class="slide" data-slide="7">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">The Doppler Effect</h2>
+            <p class="slide-description">
+              The apparent frequency of a wave changes when there is relative motion between the source and observer.
+            </p>
+          </div>
+          
+          <canvas id="canvas-doppler" class="simulation-canvas tall"></canvas>
+          
+          <div class="math-block centered">
+            $$f' = f_0 \left(\frac{v \pm v_o}{v \mp v_s}\right)$$
+          </div>
+          <p style="text-align: center; color: var(--color-text-tertiary); font-size: var(--text-sm); margin-top: var(--space-2);">
+            Use + when approaching, - when receding
+          </p>
+          
+          <div class="controls-panel" style="margin-top: var(--space-4);">
+            <div class="controls-grid">
+              <div class="control-group">
+                <label class="control-label">Source Velocity <span class="control-value" id="val-srcvel">80</span> m/s</label>
+                <input type="range" class="control-slider" id="ctrl-srcvel" min="-150" max="150" value="80">
+              </div>
+              <div class="control-group">
+                <label class="control-label">Wave Speed <span class="control-value" id="val-wavespd">300</span> m/s</label>
+                <input type="range" class="control-slider" id="ctrl-wavespd" min="100" max="400" value="300">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: Summary -->
+      <section class="slide" data-slide="8">
+        <div class="slide-inner content-slide" style="text-align: center;">
+          <div class="slide-header" style="margin-bottom: var(--space-8);">
+            <h2 class="slide-title">Key Concepts</h2>
+          </div>
+          
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Wave Equation</h3>
+              <p class="summary-text">$y = A\sin(kx - \omega t)$</p>
+            </div>
+            
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v20M2 12h20"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Superposition</h3>
+              <p class="summary-text">Waves add linearly</p>
+            </div>
+            
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <circle cx="12" cy="12" r="4"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Interference</h3>
+              <p class="summary-text">Phase determines outcome</p>
+            </div>
+            
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 12h16M4 6h16M4 18h16"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Standing Waves</h3>
+              <p class="summary-text">$f_n = nf_1$ harmonics</p>
+            </div>
+          </div>
+          
+          <div style="margin-top: var(--space-10);">
+            <p style="color: var(--color-text-secondary); margin-bottom: var(--space-4);">Continue exploring physics</p>
+            <a href="../../index.html" class="btn btn-primary">
+              View All Presentations
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Keyboard Hints -->
+    <div class="keyboard-hints">
+      <span class="hint-item"><span class="hint-key">←→</span> Navigate</span>
+      <span class="hint-item"><span class="hint-key">Space</span> Pause</span>
+      <span class="hint-item"><span class="hint-key">R</span> Reset</span>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../scripts/simulation-core.js"></script>
+  <script src="waves.js"></script>
+  <script>
+    // Initialize KaTeX auto-render
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof renderMathInElement !== 'undefined') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

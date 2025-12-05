@@ -1,0 +1,26 @@
+/**
+ * Thermodynamics Presentation - Styles
+ */
+@import url('../../styles/presentation.css');
+
+/* Thermodynamics accent color (red/orange) */
+.title-line {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #ef4444 20%, 
+    #f87171 50%, 
+    #ef4444 80%, 
+    transparent 100%
+  );
+}
+
+.progress-dot.active {
+  background: #ef4444;
+}
+
+.control-value,
+.parameter-symbol,
+.info-box strong {
+  color: #ef4444;
+}
+

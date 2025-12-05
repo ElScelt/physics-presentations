@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive presentation on special relativity including time dilation, length contraction, and E=mc2.">
+  <title>Special Relativity | Physics Presentations</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="presentation">
+    <!-- Navigation -->
+    <nav class="presentation-nav">
+      <div class="nav-left">
+        <a href="../../index.html" class="nav-home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <span class="nav-title">Special Relativity</span>
+      </div>
+      
+      <div class="nav-center">
+        <div class="progress-indicator">
+          <div class="progress-dots" id="progress-dots"></div>
+          <span class="progress-text"><span id="current-slide">1</span> / <span id="total-slides">8</span></span>
+        </div>
+      </div>
+      
+      <div class="nav-right">
+        <button class="nav-btn" id="btn-prev" title="Previous slide" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <button class="nav-btn" id="btn-next" title="Next slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Slides Container -->
+    <div class="slides-container">
+      
+      <!-- Slide 1: Title -->
+      <section class="slide active" data-slide="0">
+        <div class="slide-inner title-slide">
+          <div class="title-decoration">
+            <div class="title-line"></div>
+            <div class="title-line"></div>
+            <div class="title-line"></div>
+          </div>
+          <h1 class="slide-title-main">Special Relativity</h1>
+          <p class="slide-subtitle">Einstein's Theory of Space, Time, and the Speed of Light</p>
+          <div class="slide-meta">
+            <span>Interactive Physics Presentation</span>
+            <span class="slide-meta-divider"></span>
+            <span>Use arrow keys to navigate</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: Lorentz Factor -->
+      <section class="slide" data-slide="1">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">The Lorentz Factor</h2>
+            <p class="slide-description">The fundamental factor that determines all relativistic effects.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[\gamma = \frac{1}{\sqrt{1 - v^2/c^2}}\]
+              </div>
+              <div class="info-box">
+                <strong>Key insight:</strong> As velocity approaches c, gamma approaches infinity.
+              </div>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-gamma" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Velocity <span class="control-value" id="val-velocity">50</span>% of c</label>
+                    <input type="range" class="control-slider" id="ctrl-velocity" min="0" max="99" value="50">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Time Dilation -->
+      <section class="slide" data-slide="2">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Time Dilation</h2>
+            <p class="slide-description">Moving clocks run slower relative to stationary observers.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[\Delta t' = \gamma \Delta t_0\]
+              </div>
+              <ul class="parameter-list">
+                <li class="parameter-item"><span class="parameter-symbol">t0</span><span class="parameter-desc">Proper time (moving frame)</span></li>
+                <li class="parameter-item"><span class="parameter-symbol">t'</span><span class="parameter-desc">Dilated time (stationary frame)</span></li>
+              </ul>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-timedilation" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Spaceship Speed <span class="control-value" id="val-speed">80</span>% of c</label>
+                    <input type="range" class="control-slider" id="ctrl-speed" min="0" max="99" value="80">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Length Contraction -->
+      <section class="slide" data-slide="3">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Length Contraction</h2>
+            <p class="slide-description">Objects appear shorter in the direction of motion.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[L = \frac{L_0}{\gamma} = L_0\sqrt{1 - v^2/c^2}\]
+              </div>
+              <ul class="parameter-list">
+                <li class="parameter-item"><span class="parameter-symbol">L0</span><span class="parameter-desc">Proper length (rest frame)</span></li>
+                <li class="parameter-item"><span class="parameter-symbol">L</span><span class="parameter-desc">Contracted length</span></li>
+              </ul>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-length" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Object Speed <span class="control-value" id="val-lspeed">80</span>% of c</label>
+                    <input type="range" class="control-slider" id="ctrl-lspeed" min="0" max="99" value="80">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Relativistic Energy -->
+      <section class="slide" data-slide="4">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Relativistic Mass and Energy</h2>
+            <p class="slide-description">Mass and energy are equivalent and increase with velocity.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[E = \gamma mc^2\]
+                \[E_0 = mc^2\]
+              </div>
+              <div class="info-box">
+                <strong>Rest energy:</strong> Even at rest, mass contains enormous energy (E = mc^2).
+              </div>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-energy" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Particle Speed <span class="control-value" id="val-espeed">80</span>% of c</label>
+                    <input type="range" class="control-slider" id="ctrl-espeed" min="0" max="99" value="80">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Velocity Addition -->
+      <section class="slide" data-slide="5">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Velocity Addition</h2>
+            <p class="slide-description">Velocities don't simply add - nothing can exceed light speed.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="math-block">
+                \[u = \frac{v + w}{1 + vw/c^2}\]
+              </div>
+              <div class="info-box">
+                <strong>Example:</strong> 0.9c + 0.9c = 0.994c, not 1.8c
+              </div>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-velocity" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Frame Speed <span class="control-value" id="val-frame">60</span>% of c</label>
+                    <input type="range" class="control-slider" id="ctrl-frame" min="0" max="99" value="60">
+                  </div>
+                  <div class="control-group">
+                    <label class="control-label">Object Speed <span class="control-value" id="val-obj">60</span>% of c</label>
+                    <input type="range" class="control-slider" id="ctrl-obj" min="0" max="99" value="60">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: Twin Paradox -->
+      <section class="slide" data-slide="6">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Twin Paradox</h2>
+            <p class="slide-description">A traveling twin ages less than their Earth-bound sibling.</p>
+          </div>
+          <div class="split-layout">
+            <div class="content-column">
+              <div class="info-box">
+                <strong>Resolution:</strong> The traveling twin accelerates, breaking the symmetry. Time dilation is real and measurable.
+              </div>
+            </div>
+            <div class="visual-column">
+              <canvas id="canvas-twins" class="simulation-canvas tall"></canvas>
+              <div class="controls-panel">
+                <div class="controls-grid">
+                  <div class="control-group">
+                    <label class="control-label">Journey Speed <span class="control-value" id="val-twin">90</span>% of c</label>
+                    <input type="range" class="control-slider" id="ctrl-twin" min="50" max="99" value="90">
+                  </div>
+                </div>
+                <button class="mode-btn" id="btn-journey">Start Journey</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: Summary -->
+      <section class="slide" data-slide="7">
+        <div class="slide-inner content-slide">
+          <div class="slide-header">
+            <h2 class="slide-title">Key Concepts</h2>
+            <p class="slide-description">The fundamental principles of special relativity.</p>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 6v6l4 2"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Constant c</h3>
+              <p class="summary-text">Light speed is absolute</p>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Time Dilation</h3>
+              <p class="summary-text">Moving clocks run slow</p>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 12H3M12 3v18"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">Length Contraction</h3>
+              <p class="summary-text">Moving objects shrink</p>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+              </div>
+              <h3 class="summary-title">E = mc2</h3>
+              <p class="summary-text">Mass-energy equivalence</p>
+            </div>
+          </div>
+          <div class="info-box" style="text-align: center; margin-top: var(--space-6);">
+            <span>Continue exploring physics</span>
+            <a href="../../index.html" style="color: var(--color-accent); margin-left: var(--space-2);">View All Presentations</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Keyboard Hints -->
+    <div class="keyboard-hints">
+      <div class="hint-item"><span class="hint-key">Arrows</span> Navigate</div>
+      <div class="hint-item"><span class="hint-key">Space</span> Pause</div>
+      <div class="hint-item"><span class="hint-key">R</span> Reset</div>
+    </div>
+  </div>
+
+  <script src="../../scripts/simulation-core.js"></script>
+  <script src="relativity.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\[', right: '\\]', display: true},
+          {left: '$', right: '$', display: false},
+          {left: '\\(', right: '\\)', display: false}
+        ]
+      });
+    });
+  </script>
+</body>
+</html>

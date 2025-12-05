@@ -1,0 +1,26 @@
+/**
+ * Fluid Dynamics Presentation - Styles
+ */
+@import url('../../styles/presentation.css');
+
+/* Fluid Dynamics accent color */
+.title-line {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #06b6d4 20%, 
+    #22d3ee 50%, 
+    #06b6d4 80%, 
+    transparent 100%
+  );
+}
+
+.progress-dot.active {
+  background: #06b6d4;
+}
+
+.control-value,
+.parameter-symbol,
+.info-box strong {
+  color: #06b6d4;
+}
+

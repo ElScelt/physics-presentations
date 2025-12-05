@@ -1,0 +1,26 @@
+/**
+ * Special Relativity Presentation - Styles
+ */
+@import url('../../styles/presentation.css');
+
+/* Relativity accent color */
+.title-line {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #a78bfa 20%, 
+    #8b5cf6 50%, 
+    #a78bfa 80%, 
+    transparent 100%
+  );
+}
+
+.progress-dot.active {
+  background: #a78bfa;
+}
+
+.control-value,
+.parameter-symbol,
+.info-box strong {
+  color: #a78bfa;
+}
+

@@ -1,0 +1,26 @@
+/**
+ * Classical Mechanics Presentation - Styles
+ */
+@import url('../../styles/presentation.css');
+
+/* Classical Mechanics accent color */
+.title-line {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #10b981 20%, 
+    #34d399 50%, 
+    #10b981 80%, 
+    transparent 100%
+  );
+}
+
+.progress-dot.active {
+  background: #10b981;
+}
+
+.control-value,
+.parameter-symbol,
+.info-box strong {
+  color: #10b981;
+}
+

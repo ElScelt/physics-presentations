@@ -1,0 +1,34 @@
+{
+  "name": "physics-presentations",
+  "version": "1.0.0",
+  "description": "Interactive physics presentations with real-time simulations - open source educational content",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ElScelt/physics-presentations"
+  },
+  "homepage": "https://physics-presentations.vercel.app",
+  "keywords": [
+    "physics",
+    "education",
+    "interactive",
+    "simulations",
+    "presentations",
+    "quantum",
+    "relativity",
+    "thermodynamics",
+    "optics",
+    "nuclear"
+  ],
+  "author": "ElScelt <https://edgarr.ee>",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
+
