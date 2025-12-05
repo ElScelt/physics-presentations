@@ -412,8 +412,8 @@ class TwinParadoxSimulation extends Simulation {
   
   startJourney() {
     this.journeyPhase = 0;
-    this.earthAge = 20;  // Starting age for both twins
-    this.twinAge = 20;
+    this.earthAge = 25;
+    this.twinAge = 25;
     this.journeyStarted = true;
   }
   
@@ -427,69 +427,205 @@ class TwinParadoxSimulation extends Simulation {
   update(dt) {
     if (this.journeyStarted && this.journeyPhase < 1) {
       const gamma = 1 / Math.sqrt(1 - (this.twinSpeed / 100) ** 2);
-      
-      // Earth twin ages at normal rate
-      this.earthAge += dt * 3;
-      // Traveling twin ages slower due to time dilation
-      this.twinAge += dt * 3 / gamma;
-      
-      // Journey progress (0 to 1)
-      this.journeyPhase = Math.min(1, this.journeyPhase + dt * 0.08);
+      this.earthAge += dt * 2.5;
+      this.twinAge += dt * 2.5 / gamma;
+      this.journeyPhase = Math.min(1, this.journeyPhase + dt * 0.06);
     }
   }
   
-  // Helper to draw a person with visual aging
-  drawPerson(x, y, age, baseColor, isEarth) {
-    const { ctx } = this;
-    const ageFactor = Math.max(0, Math.min(1, (age - 20) / 40));  // Age 20-60 maps to 0-1
+  // Draw realistic Earth with continents
+  drawEarth(x, y, radius) {
+    const { ctx, time } = this;
     
-    // Head - gets slightly smaller and grayer with age
-    const headSize = 15 - ageFactor * 3;
-    const grayAmount = Math.floor(ageFactor * 100);
-    const hairColor = isEarth ? 
-      `rgb(${100 + grayAmount}, ${80 + grayAmount}, ${60 + grayAmount})` :
-      `rgb(${150 + grayAmount * 0.5}, ${100 + grayAmount * 0.5}, ${50 + grayAmount * 0.5})`;
+    // Ocean base
+    const earthGrad = ctx.createRadialGradient(x - radius * 0.3, y - radius * 0.3, 0, x, y, radius);
+    earthGrad.addColorStop(0, '#60a5fa');
+    earthGrad.addColorStop(0.5, '#3b82f6');
+    earthGrad.addColorStop(1, '#1e40af');
+    
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fillStyle = earthGrad;
+    ctx.fill();
+    
+    // Atmosphere glow
+    ctx.beginPath();
+    ctx.arc(x, y, radius + 3, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(147, 197, 253, 0.4)';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    
+    // Continents (simplified but recognizable)
+    ctx.fillStyle = '#22c55e';
+    const rot = time * 0.1;  // Slow rotation
+    
+    // North America
+    ctx.beginPath();
+    ctx.ellipse(x - radius * 0.3 + Math.cos(rot) * 5, y - radius * 0.3, radius * 0.35, radius * 0.25, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // South America
+    ctx.beginPath();
+    ctx.ellipse(x - radius * 0.15 + Math.cos(rot) * 3, y + radius * 0.3, radius * 0.15, radius * 0.3, 0.2, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Europe/Africa
+    ctx.beginPath();
+    ctx.ellipse(x + radius * 0.2 + Math.cos(rot) * 4, y - radius * 0.1, radius * 0.2, radius * 0.4, 0.1, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Cloud wisps
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+    ctx.beginPath();
+    ctx.ellipse(x - radius * 0.2, y - radius * 0.5, radius * 0.4, radius * 0.1, 0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(x + radius * 0.3, y + radius * 0.3, radius * 0.3, radius * 0.08, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  
+  // Draw Mars/destination planet
+  drawMars(x, y, radius) {
+    const { ctx } = this;
+    
+    // Mars base
+    const marsGrad = ctx.createRadialGradient(x - radius * 0.3, y - radius * 0.3, 0, x, y, radius);
+    marsGrad.addColorStop(0, '#fca5a5');
+    marsGrad.addColorStop(0.5, '#ef4444');
+    marsGrad.addColorStop(1, '#991b1b');
+    
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fillStyle = marsGrad;
+    ctx.fill();
+    
+    // Surface features (darker regions)
+    ctx.fillStyle = 'rgba(127, 29, 29, 0.4)';
+    ctx.beginPath();
+    ctx.ellipse(x - radius * 0.2, y - radius * 0.1, radius * 0.3, radius * 0.15, 0.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(x + radius * 0.15, y + radius * 0.25, radius * 0.25, radius * 0.1, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Polar ice cap
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+    ctx.beginPath();
+    ctx.ellipse(x, y - radius * 0.85, radius * 0.25, radius * 0.1, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  
+  // Draw a person with visual aging
+  drawPerson(x, y, age, color, label) {
+    const { ctx } = this;
+    const ageFactor = Math.max(0, Math.min(1, (age - 25) / 35));
+    const scale = 1.2;
+    
+    // Shadow
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+    ctx.beginPath();
+    ctx.ellipse(x, y + 2, 12 * scale, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Legs
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 4 * scale;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x - 5 * scale, y - 20 * scale);
+    ctx.lineTo(x - 6 * scale, y);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x + 5 * scale, y - 20 * scale);
+    ctx.lineTo(x + 6 * scale, y);
+    ctx.stroke();
     
     // Body
-    ctx.fillStyle = baseColor;
-    ctx.fillRect(x - 8, y - 35, 16, 35);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(x, y - 30 * scale, 10 * scale, 15 * scale, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Arms
+    ctx.strokeStyle = '#fcd5ce';
+    ctx.lineWidth = 3 * scale;
+    const armAngle = ageFactor > 0.5 ? 0.3 : 0;  // Older person has bent posture
+    ctx.beginPath();
+    ctx.moveTo(x - 8 * scale, y - 35 * scale);
+    ctx.lineTo(x - 15 * scale, y - 20 * scale + armAngle * 10);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x + 8 * scale, y - 35 * scale);
+    ctx.lineTo(x + 15 * scale, y - 20 * scale + armAngle * 10);
+    ctx.stroke();
+    
+    // Neck
+    ctx.fillStyle = '#fcd5ce';
+    ctx.fillRect(x - 3 * scale, y - 45 * scale, 6 * scale, 8 * scale);
     
     // Head
-    ctx.fillStyle = '#f5d0c5';
+    const headSize = 12 * scale;
     ctx.beginPath();
-    ctx.arc(x, y - 50, headSize, 0, Math.PI * 2);
+    ctx.arc(x, y - 52 * scale, headSize, 0, Math.PI * 2);
+    ctx.fillStyle = '#fcd5ce';
     ctx.fill();
     
-    // Hair (gets grayer)
+    // Hair (gets grayer with age)
+    const grayness = Math.floor(ageFactor * 180);
+    const hairColor = `rgb(${60 + grayness}, ${40 + grayness}, ${20 + grayness})`;
     ctx.fillStyle = hairColor;
     ctx.beginPath();
-    ctx.arc(x, y - 53, headSize * 0.9, Math.PI, 0);
+    ctx.arc(x, y - 55 * scale, headSize * 0.9, Math.PI, 0);
     ctx.fill();
     
-    // Wrinkles (appear with age)
+    // Face features
+    ctx.fillStyle = '#1e293b';
+    // Eyes
+    ctx.beginPath();
+    ctx.arc(x - 4 * scale, y - 53 * scale, 1.5 * scale, 0, Math.PI * 2);
+    ctx.arc(x + 4 * scale, y - 53 * scale, 1.5 * scale, 0, Math.PI * 2);
+    ctx.fill();
+    // Smile (becomes more of a line with age)
+    ctx.beginPath();
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 1.5;
+    if (ageFactor < 0.5) {
+      ctx.arc(x, y - 48 * scale, 3 * scale, 0.2, Math.PI - 0.2);
+    } else {
+      ctx.moveTo(x - 3 * scale, y - 48 * scale);
+      ctx.lineTo(x + 3 * scale, y - 48 * scale);
+    }
+    ctx.stroke();
+    
+    // Wrinkles for older
     if (ageFactor > 0.3) {
-      ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.15)';
       ctx.lineWidth = 1;
-      const wrinkles = Math.floor(ageFactor * 3);
-      for (let i = 0; i < wrinkles; i++) {
+      const wrinkleCount = Math.floor(ageFactor * 4);
+      for (let i = 0; i < wrinkleCount; i++) {
         ctx.beginPath();
-        ctx.moveTo(x - 5, y - 48 + i * 3);
-        ctx.lineTo(x - 2, y - 49 + i * 3);
+        ctx.moveTo(x - 6 * scale, y - 56 * scale + i * 2);
+        ctx.lineTo(x - 3 * scale, y - 57 * scale + i * 2);
         ctx.stroke();
         ctx.beginPath();
-        ctx.moveTo(x + 2, y - 48 + i * 3);
-        ctx.lineTo(x + 5, y - 49 + i * 3);
+        ctx.moveTo(x + 3 * scale, y - 57 * scale + i * 2);
+        ctx.lineTo(x + 6 * scale, y - 56 * scale + i * 2);
         ctx.stroke();
       }
     }
     
-    // Walking cane for older (age > 50)
-    if (age > 50) {
-      ctx.strokeStyle = '#8b4513';
+    // Walking cane for very old
+    if (age > 55) {
+      ctx.strokeStyle = '#92400e';
       ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(x + 15, y - 20);
-      ctx.lineTo(x + 20, y);
+      ctx.moveTo(x + 18 * scale, y - 30 * scale);
+      ctx.lineTo(x + 22 * scale, y);
+      ctx.stroke();
+      // Cane handle
+      ctx.beginPath();
+      ctx.arc(x + 18 * scale, y - 32 * scale, 3, 0, Math.PI, true);
       ctx.stroke();
     }
   }
@@ -498,164 +634,201 @@ class TwinParadoxSimulation extends Simulation {
     const { ctx, width, height, twinSpeed, journeyPhase, earthAge, twinAge, journeyStarted } = this;
     const gamma = 1 / Math.sqrt(1 - (twinSpeed / 100) ** 2);
     
-    const earthX = width * 0.25;
-    const shipX = width * 0.75;
-    const groundY = height - 50;
+    const earthX = width * 0.22;
+    const shipX = width * 0.78;
+    const groundY = height - 60;
     
-    // Background stars
-    ctx.fillStyle = '#fff';
-    for (let i = 0; i < 50; i++) {
-      const sx = (i * 137.5) % width;
-      const sy = (i * 73.3) % (height - 100);
+    // Starfield background
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, width, height);
+    
+    // Stars with twinkling
+    for (let i = 0; i < 80; i++) {
+      const sx = (i * 137.5 + 50) % width;
+      const sy = (i * 73.3 + 20) % (height - 80);
+      const twinkle = 0.5 + 0.5 * Math.sin(this.time * 3 + i);
+      ctx.fillStyle = `rgba(255, 255, 255, ${0.3 + twinkle * 0.7})`;
       ctx.beginPath();
-      ctx.arc(sx, sy, Math.random() * 1.5 + 0.5, 0, Math.PI * 2);
+      ctx.arc(sx, sy, 0.5 + (i % 3) * 0.5, 0, Math.PI * 2);
       ctx.fill();
     }
     
-    // Earth
-    ctx.beginPath();
-    ctx.arc(earthX, groundY - 20, 35, 0, Math.PI * 2);
-    const earthGrad = ctx.createRadialGradient(earthX - 10, groundY - 30, 5, earthX, groundY - 20, 35);
-    earthGrad.addColorStop(0, '#60a5fa');
-    earthGrad.addColorStop(1, '#1e40af');
-    ctx.fillStyle = earthGrad;
-    ctx.fill();
+    // Draw Earth
+    this.drawEarth(earthX, groundY - 25, 40);
     
-    // Earth continents hint
-    ctx.fillStyle = '#22c55e';
-    ctx.beginPath();
-    ctx.ellipse(earthX - 5, groundY - 25, 10, 8, 0.3, 0, Math.PI * 2);
-    ctx.fill();
-    
-    // Destination planet (far right when journey active)
+    // Draw Mars (destination) when journey starts
     if (journeyStarted) {
-      const destX = width - 50;
-      const destY = 80;
-      ctx.beginPath();
-      ctx.arc(destX, destY, 25, 0, Math.PI * 2);
-      const destGrad = ctx.createRadialGradient(destX - 5, destY - 8, 3, destX, destY, 25);
-      destGrad.addColorStop(0, '#fca5a5');
-      destGrad.addColorStop(1, '#991b1b');
-      ctx.fillStyle = destGrad;
-      ctx.fill();
-      ctx.fillStyle = '#64748b';
+      this.drawMars(width - 55, 70, 28);
+      ctx.fillStyle = '#94a3b8';
       ctx.font = '10px Inter';
       ctx.textAlign = 'center';
-      ctx.fillText('Destination', destX, destY + 40);
+      ctx.fillText('Alpha Centauri b', width - 55, 115);
     }
     
-    // Draw Earth twin (always on Earth, visibly ages)
-    const earthTwinAge = journeyStarted ? earthAge : 20;
-    this.drawPerson(earthX, groundY, earthTwinAge, '#3b82f6', true);
+    // Draw Earth twin (always visible, ages in real-time)
+    const earthTwinAge = journeyStarted ? earthAge : 25;
+    this.drawPerson(earthX + 50, groundY, earthTwinAge, '#3b82f6');
     
-    // Spaceship trajectory
+    // Spaceship trajectory and animation
     if (journeyStarted) {
-      // Calculate ship position along arc
-      const startX = earthX + 60;
-      const startY = groundY - 40;
-      const endX = width - 80;
-      const endY = 100;
+      const startX = earthX + 80;
+      const startY = groundY - 50;
+      const endX = width - 90;
+      const endY = 90;
       const midX = (startX + endX) / 2;
-      const midY = Math.min(startY, endY) - 80;
-      
-      // Bezier curve position
-      const t = journeyPhase < 0.5 ? journeyPhase * 2 : 2 - journeyPhase * 2;
-      const shipPosX = (1 - t) * (1 - t) * startX + 2 * (1 - t) * t * midX + t * t * (journeyPhase < 0.5 ? endX : startX);
-      const shipPosY = (1 - t) * (1 - t) * startY + 2 * (1 - t) * t * midY + t * t * (journeyPhase < 0.5 ? endY : startY);
+      const midY = -20;
       
       // Draw trajectory path
-      ctx.strokeStyle = 'rgba(251, 191, 36, 0.3)';
-      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.2)';
+      ctx.setLineDash([8, 8]);
+      ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(startX, startY);
       ctx.quadraticCurveTo(midX, midY, endX, endY);
       ctx.stroke();
       ctx.setLineDash([]);
       
-      // Spaceship
+      // Calculate ship position
+      const t = journeyPhase < 0.5 ? journeyPhase * 2 : 2 - journeyPhase * 2;
+      const targetX = journeyPhase < 0.5 ? endX : startX;
+      const targetY = journeyPhase < 0.5 ? endY : startY;
+      const shipPosX = (1 - t) * (1 - t) * startX + 2 * (1 - t) * t * midX + t * t * targetX;
+      const shipPosY = (1 - t) * (1 - t) * startY + 2 * (1 - t) * t * midY + t * t * targetY;
+      
+      // Spaceship with rotation
       ctx.save();
       ctx.translate(shipPosX, shipPosY);
-      const angle = journeyPhase < 0.5 ? -0.5 : 0.5;
+      const angle = journeyPhase < 0.5 ? -0.6 : 0.6;
       ctx.rotate(angle);
       
-      // Rocket body
-      ctx.fillStyle = '#f59e0b';
+      // Rocket body (metallic look)
+      const rocketGrad = ctx.createLinearGradient(-12, -20, 12, -20);
+      rocketGrad.addColorStop(0, '#d4d4d8');
+      rocketGrad.addColorStop(0.5, '#fafafa');
+      rocketGrad.addColorStop(1, '#a1a1aa');
+      ctx.fillStyle = rocketGrad;
       ctx.beginPath();
-      ctx.moveTo(0, -25);
-      ctx.lineTo(-15, 15);
-      ctx.lineTo(0, 8);
-      ctx.lineTo(15, 15);
+      ctx.moveTo(0, -30);
+      ctx.lineTo(-12, 12);
+      ctx.lineTo(-8, 15);
+      ctx.lineTo(0, 10);
+      ctx.lineTo(8, 15);
+      ctx.lineTo(12, 12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#71717a';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      
+      // Nose cone
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.moveTo(0, -30);
+      ctx.lineTo(-6, -18);
+      ctx.lineTo(6, -18);
       ctx.closePath();
       ctx.fill();
       
       // Window
-      ctx.fillStyle = '#60a5fa';
+      ctx.fillStyle = '#0ea5e9';
       ctx.beginPath();
-      ctx.arc(0, -5, 6, 0, Math.PI * 2);
+      ctx.arc(0, -8, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#0369a1';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      
+      // Window reflection
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+      ctx.beginPath();
+      ctx.arc(-1.5, -9.5, 2, 0, Math.PI * 2);
       ctx.fill();
       
-      // Flame
-      ctx.fillStyle = '#ef4444';
+      // Fins
+      ctx.fillStyle = '#f59e0b';
       ctx.beginPath();
-      ctx.moveTo(-8, 15);
-      ctx.lineTo(0, 35 + Math.sin(this.time * 20) * 5);
-      ctx.lineTo(8, 15);
+      ctx.moveTo(-8, 8);
+      ctx.lineTo(-18, 18);
+      ctx.lineTo(-8, 15);
+      ctx.closePath();
       ctx.fill();
-      ctx.fillStyle = '#fbbf24';
       ctx.beginPath();
-      ctx.moveTo(-4, 15);
-      ctx.lineTo(0, 28 + Math.sin(this.time * 25) * 3);
-      ctx.lineTo(4, 15);
+      ctx.moveTo(8, 8);
+      ctx.lineTo(18, 18);
+      ctx.lineTo(8, 15);
+      ctx.closePath();
+      ctx.fill();
+      
+      // Engine flame
+      const flameLength = 25 + Math.sin(this.time * 25) * 8;
+      const flameGrad = ctx.createLinearGradient(0, 15, 0, 15 + flameLength);
+      flameGrad.addColorStop(0, '#fef3c7');
+      flameGrad.addColorStop(0.3, '#fbbf24');
+      flameGrad.addColorStop(0.6, '#f97316');
+      flameGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+      ctx.fillStyle = flameGrad;
+      ctx.beginPath();
+      ctx.moveTo(-6, 15);
+      ctx.lineTo(0, 15 + flameLength);
+      ctx.lineTo(6, 15);
+      ctx.closePath();
       ctx.fill();
       
       ctx.restore();
-      
-      // Draw traveling twin inside ship (shown in window, younger)
-      ctx.fillStyle = '#fef3c7';
-      ctx.beginPath();
-      ctx.arc(shipPosX, shipPosY - 5, 4, 0, Math.PI * 2);
-      ctx.fill();
     }
     
-    // Draw traveling twin on ground (at start/end)
+    // Draw traveling twin on ground (at start and end)
     if (!journeyStarted || journeyPhase >= 1) {
-      const travelTwinAge = journeyStarted ? twinAge : 20;
-      this.drawPerson(shipX - 30, groundY, travelTwinAge, '#f59e0b', false);
+      const travelTwinAge = journeyStarted ? twinAge : 25;
+      this.drawPerson(shipX - 20, groundY, travelTwinAge, '#f59e0b');
     }
     
-    // Labels and ages
+    // Ground platform for people
+    ctx.fillStyle = 'rgba(30, 41, 59, 0.8)';
+    ctx.fillRect(earthX + 20, groundY + 5, 60, 8);
+    ctx.fillRect(shipX - 50, groundY + 5, 60, 8);
+    
+    // Labels
     ctx.fillStyle = '#f8fafc';
-    ctx.font = '13px Inter';
+    ctx.font = 'bold 12px Inter';
     ctx.textAlign = 'center';
     
-    ctx.fillText('Earth Twin', earthX, groundY + 25);
+    ctx.fillText('Earth Twin', earthX + 50, groundY + 30);
     ctx.font = '11px JetBrains Mono';
-    ctx.fillStyle = '#3b82f6';
-    ctx.fillText(`Age: ${earthTwinAge.toFixed(1)} yrs`, earthX, groundY + 42);
+    ctx.fillStyle = '#60a5fa';
+    ctx.fillText(`Age: ${earthTwinAge.toFixed(1)} yrs`, earthX + 50, groundY + 46);
     
     ctx.fillStyle = '#f8fafc';
-    ctx.font = '13px Inter';
-    ctx.fillText('Traveling Twin', shipX - 30, groundY + 25);
+    ctx.font = 'bold 12px Inter';
+    ctx.fillText('Space Twin', shipX - 20, groundY + 30);
     ctx.font = '11px JetBrains Mono';
-    ctx.fillStyle = '#f59e0b';
-    const displayTwinAge = journeyStarted ? twinAge : 20;
-    ctx.fillText(`Age: ${displayTwinAge.toFixed(1)} yrs`, shipX - 30, groundY + 42);
+    ctx.fillStyle = '#fbbf24';
+    const displayTwinAge = journeyStarted ? twinAge : 25;
+    ctx.fillText(`Age: ${displayTwinAge.toFixed(1)} yrs`, shipX - 20, groundY + 46);
     
-    // Journey info panel
+    // Info panel
     ctx.textAlign = 'left';
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
-    ctx.fillRect(10, 10, 160, journeyStarted && journeyPhase >= 1 ? 85 : 55);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+    ctx.fillRect(8, 8, 175, journeyStarted && journeyPhase >= 1 ? 95 : 60);
+    ctx.strokeStyle = 'rgba(100, 116, 139, 0.3)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(8, 8, 175, journeyStarted && journeyPhase >= 1 ? 95 : 60);
     
     ctx.fillStyle = '#f8fafc';
     ctx.font = '11px JetBrains Mono';
-    ctx.fillText(`Speed: ${twinSpeed}% of c`, 20, 30);
-    ctx.fillText(`γ (Lorentz): ${gamma.toFixed(3)}`, 20, 48);
+    ctx.fillText(`Velocity: ${twinSpeed}% speed of light`, 16, 28);
+    ctx.fillText(`γ (Lorentz factor): ${gamma.toFixed(3)}`, 16, 46);
     
     if (journeyStarted && journeyPhase >= 1) {
       const ageDiff = earthAge - twinAge;
       ctx.fillStyle = '#22c55e';
-      ctx.fillText(`Journey complete!`, 20, 68);
-      ctx.fillText(`Age difference: ${ageDiff.toFixed(1)} yrs`, 20, 85);
+      ctx.font = 'bold 11px Inter';
+      ctx.fillText('Journey Complete!', 16, 66);
+      ctx.font = '11px JetBrains Mono';
+      ctx.fillText(`Time dilation: ${ageDiff.toFixed(1)} years`, 16, 84);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10px Inter';
+      ctx.fillText('Earth twin aged faster!', 16, 98);
     }
     
     // Instructions
@@ -663,7 +836,7 @@ class TwinParadoxSimulation extends Simulation {
       ctx.fillStyle = '#64748b';
       ctx.font = '11px Inter';
       ctx.textAlign = 'center';
-      ctx.fillText('Click "Start Journey" to see time dilation in action', width / 2, height - 15);
+      ctx.fillText('Press "Start Journey" to observe time dilation', width / 2, height - 12);
     }
   }
 }
